@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Color Picker — Interactive Prototype</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- ============ Project Toolbar (top) ============ -->
+  <header class="project-toolbar">
+    <div class="pt-logo">
+      <img src="assets/vlogo-1.svg" alt="" class="vlogo-part p1" />
+      <img src="assets/vlogo-2.svg" alt="" class="vlogo-part p2" />
+      <img src="assets/vlogo-3.svg" alt="" class="vlogo-part p3" />
+      <img src="assets/vlogo-4.svg" alt="" class="vlogo-part p4" />
+    </div>
+
+    <div class="pt-actions">
+      <button class="pt-btn pt-btn--tertiary">
+        <span class="pt-label">Project Name Here</span>
+        <img src="assets/icon-caret-down.svg" alt="" class="pt-icon" />
+      </button>
+      <div class="pt-pipe"></div>
+      <button class="pt-icon-btn" title="Save"><img src="assets/icon-saved.svg" alt="Save" /></button>
+      <button class="pt-icon-btn" title="Version history"><img src="assets/icon-order-history.svg" alt="Version history" /></button>
+      <button class="pt-icon-btn" title="Undo"><img src="assets/icon-undo.svg" alt="Undo" /></button>
+      <button class="pt-icon-btn" disabled title="Redo"><img src="assets/icon-redo.svg" alt="Redo" /></button>
+    </div>
+
+    <div class="pt-primary">
+      <button class="pt-btn pt-btn--tertiary">
+        <img src="assets/icon-preview.svg" alt="" class="pt-icon" />
+        <span class="pt-label">Preview</span>
+      </button>
+      <button class="pt-btn pt-btn--primary">Next</button>
+    </div>
+  </header>
+
+  <div class="app-body">
+    <!-- ============ Discovery Toolbar (left sidebar) ============ -->
+    <nav class="discovery-toolbar">
+      <div class="dt-item">
+        <div class="dt-icon-btn"><img src="assets/icon-filter.svg" alt="" /></div>
+        <span class="dt-label">Product options</span>
+      </div>
+      <div class="dt-item dt-item--active">
+        <div class="dt-icon-btn dt-icon-btn--active"><img src="assets/icon-text.svg" alt="" class="dt-icon-white" /></div>
+        <span class="dt-label">Text</span>
+      </div>
+      <div class="dt-item">
+        <div class="dt-icon-btn"><img src="assets/icon-upload.svg" alt="" /></div>
+        <span class="dt-label">Uploads</span>
+      </div>
+      <div class="dt-item">
+        <div class="dt-icon-btn"><img src="assets/icon-browse-designs.svg" alt="" /></div>
+        <span class="dt-label">Graphics</span>
+      </div>
+      <div class="dt-item">
+        <div class="dt-icon-btn"><img src="assets/icon-fill.svg" alt="" /></div>
+        <span class="dt-label">Background</span>
+      </div>
+      <div class="dt-item">
+        <div class="dt-icon-btn"><img src="assets/icon-patterns.svg" alt="" /></div>
+        <span class="dt-label">Pattern</span>
+      </div>
+      <div class="dt-item">
+        <div class="dt-icon-btn"><img src="assets/icon-templates.svg" alt="" /></div>
+        <span class="dt-label">Template</span>
+      </div>
+      <div class="dt-spacer"></div>
+      <div class="dt-item">
+        <div class="dt-icon-btn"><img src="assets/icon-plus.svg" alt="" /></div>
+        <span class="dt-label">More</span>
+      </div>
+    </nav>
+
+    <!-- ============ Property Panel: Color Picker ============ -->
+    <aside class="property-panel" id="colorPanel">
+      <div class="pp-header">
+        <h2>Text color</h2>
+        <button class="pp-close" title="Close"><img src="assets/icon-close.svg" alt="Close" /></button>
+      </div>
+
+      <div class="pp-body">
+        <div class="custom-color">
+          <div class="color-select" id="colorSelect">
+            <div class="color-cursor" id="colorCursor"><img src="assets/color-cursor.svg" alt="" /></div>
+          </div>
+          <div class="hue" id="hueSlider">
+            <div class="hue-track"></div>
+            <div class="hue-dragger" id="hueDragger"></div>
+          </div>
+          <div class="row">
+            <div class="hex-field-wrap">
+              <input class="hex-field" id="hexField" value="#B53421" maxlength="7" />
+            </div>
+            <button class="eyedropper" id="eyedropperBtn" title="Pick color from screen">
+              <img src="assets/icon-eyedropper.svg" alt="" />
+            </button>
+            <button class="no-fill-toggle" id="noFillBtn" title="No color">
+              <span class="swatch no-fill"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <div class="tab-group">
+            <button class="tab active" data-tab="swatches">Swatches</button>
+            <button class="tab" data-tab="cmyk">CMYK</button>
+          </div>
+          <div class="tabs-divider"></div>
+        </div>
+
+        <div class="swatch-section">
+          <h3>Recent colors</h3>
+          <div class="swatch-block" id="recentRow"></div>
+        </div>
+
+        <div class="swatch-section">
+          <h3>Preset colors</h3>
+          <div class="swatch-block" id="presetGrid"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ============ Workspace ============ -->
+    <main class="workspace">
+      <div class="canvas-col">
+        <div class="canvas-shell">
+          <div class="canvas-topline">
+            <span class="badge safety">Área de seguridad</span>
+            <span class="badge margin">Márgenes</span>
+          </div>
+          <div class="bag-2d" id="bag2d">
+            <div class="circle-2d" id="circle2d">
+              <div class="selection-box" id="selectionBox">
+                <div class="toolbar-mini">
+                  <span>🔒</span><span>⧉</span><span>🗑</span><span>⋯</span>
+                </div>
+                <div class="handle tl"></div><div class="handle tr"></div>
+                <div class="handle bl"></div><div class="handle br"></div>
+                <div class="bas-2d" id="bas2d">BAS</div>
+              </div>
+            </div>
+            <div class="dim dim-h">
+              <span>34cm</span>
+            </div>
+            <div class="dim dim-w">
+              <span>24cm</span>
+            </div>
+          </div>
+        </div>
+        <div class="view-controls">
+          <button class="vc-btn"><img src="assets/icon-minus.svg" alt="Zoom out" /></button>
+          <span class="vc-zoom">100%</span>
+          <button class="vc-btn"><img src="assets/icon-plus2.svg" alt="Zoom in" /></button>
+          <div class="vc-pipe"></div>
+          <button class="vc-btn"><img src="assets/icon-settings.svg" alt="Settings" /></button>
+        </div>
+        <button class="help-btn">
+          <img src="assets/icon-help-query.svg" alt="" />
+          Need design help?
+        </button>
+      </div>
+
+      <!-- ============ Right: 3D Preview ============ -->
+      <div class="preview-col">
+        <div class="preview-head">⤡ Hide 3D view</div>
+        <div class="preview-toggle">
+          <span>Live 3D animation</span>
+          <div class="switch on"></div>
+        </div>
+        <div class="bag-3d-wrap">
+          <div class="bag-3d">
+            <div class="bag-handle left"></div>
+            <div class="bag-handle right"></div>
+            <div class="face face-bottom"></div>
+            <div class="face face-back"></div>
+            <div class="face face-left"></div>
+            <div class="face face-right"></div>
+            <div class="face face-front">
+              <div class="top-fold"></div>
+              <div class="fold-crease crease-left"></div>
+              <div class="fold-crease crease-right"></div>
+              <div class="circle-3d" id="circle3d">
+                <div class="bas-3d" id="bas3d">BAS</div>
+              </div>
+              <div class="bottom-crease"></div>
+              <div class="paper-sheen"></div>
+            </div>
+          </div>
+          <div class="bag-ground-shadow"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="dot" id="toastDot"></span><span id="toastText"></span></div>
+
+<script src="script.js"></script>
+</body>
+</html>
