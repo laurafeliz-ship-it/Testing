@@ -20,9 +20,10 @@
   const state = {
     // "pending" is whatever is live-previewed on the design right now (drives ink + swatch
     // highlighting immediately). It only gets written into `recent` when the user deselects.
-    pending: "#b53421",
-    committed: "#b53421", // last color that was actually recorded as "current" via a commit
-    recent: ["#b53421", "#f0de80"],
+    // Default state: no ink applied — the logo is exposed as raw kraft substrate.
+    pending: NO_FILL,
+    committed: NO_FILL, // last color that was actually recorded as "current" via a commit
+    recent: [],
     hue: 0, sat: 0, val: 0,
     selectedTarget: true, // whether the design element (BAS/circle) is currently selected
   };

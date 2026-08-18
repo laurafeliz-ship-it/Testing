@@ -271,18 +271,18 @@ html, body {
 /* ============ Workspace ============ */
 .workspace { flex: 1; display: flex; }
 .canvas-col {
-  flex: 1;
+  flex: 1; min-width: 0;
   display: flex; flex-direction: column; align-items: center;
-  background: #f5f5f5; position: relative; padding: 32px 0;
+  background: #f5f5f5; position: relative; padding: 32px 24px;
 }
-.canvas-shell { width: 774px; }
+.canvas-shell { width: 100%; max-width: 774px; }
 .canvas-topline { display: flex; gap: 6px; margin-bottom: 8px; }
 .badge { padding: 3px 10px; border-radius: 100px; font-size: 11px; font-weight: 600; color: #fff; }
 .badge.safety { background: #3a9469; }
 .badge.margin { background: #5b6bd1; }
 
 .bag-2d {
-  position: relative; width: 774px; height: 500px;
+  position: relative; width: 100%; height: 500px;
   margin: 0 auto;
   display: flex; align-items: center; justify-content: center;
 }
@@ -353,9 +353,10 @@ html, body {
 .help-btn img { max-width: 24px; max-height: 24px; width: auto; height: auto; object-fit: contain; filter: brightness(0) invert(1); }
 
 .preview-col {
-  width: 300px; flex-shrink: 0; padding: 24px 20px;
+  width: 340px; flex-shrink: 0; padding: 24px 20px;
   border-left: 1px solid #ececec; background: #fafafa;
   display: flex; flex-direction: column; align-items: center;
+  overflow: visible;
 }
 .preview-head { width: 100%; font-size: 14px; font-weight: 700; margin-bottom: 24px; }
 .preview-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 600; margin-bottom: 32px; }
@@ -364,7 +365,10 @@ html, body {
 .switch::after { content: ""; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: #fff; top: 2px; left: 2px; transition: left .15s; }
 .switch.on::after { left: 18px; }
 
-.bag-3d-wrap { perspective: 1100px; margin-top: 56px; position: relative; }
+.bag-3d-wrap {
+  perspective: 1100px; margin-top: 56px; position: relative;
+  width: 220px; transform: scale(0.82); transform-origin: top center;
+}
 .bag-3d {
   width: 220px; height: 280px; position: relative;
   transform: rotateY(-26deg) rotateX(4deg);
